@@ -1,0 +1,23 @@
+# Ignore files that shouldn't be deployed
+node_modules
+.git
+.env.local
+.env.*.local
+dist
+.vscode
+.idea
+*.log
+.DS_Store
+coverage
+.nyc_output
+e2e
+playwright-report
+test-results
+scripts
+*.md
+!README.md
+supabase-setup.sql
+verificar-politicas.sql
+fix-storage-policies*.sql
+build.sh
+vercel-build.sh

@@ -9,9 +9,9 @@ export function HomePage() {
   const { data: properties, isLoading } = useFeaturedProperties()
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8 sm:space-y-12">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background pt-12 pb-8 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <motion.div
@@ -44,22 +44,22 @@ export function HomePage() {
       </section>
 
       {/* Featured Properties */}
-      <section className="container mx-auto px-4 py-12">
-        <div className="mb-8 text-center">
-          <h2 className="mb-2 text-3xl font-bold">Propiedades Destacadas</h2>
-          <p className="text-muted-foreground">
+      <section className="container mx-auto px-3 sm:px-4 pt-6 pb-12 sm:py-12">
+        <div className="mb-8">
+          <h2 className="mb-2 text-2xl sm:text-3xl font-bold">Propiedades Destacadas</h2>
+          <p className="text-sm sm:text-base text-muted-foreground">
             Selección de nuestras mejores propiedades
           </p>
         </div>
 
         {isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[...Array(6)].map((_, i) => (
               <PropertyCardSkeleton key={i} />
             ))}
           </div>
         ) : properties && properties.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {properties.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
